@@ -1,0 +1,16 @@
+#!/bin/sh -e
+
+case "$1" in
+  install|upgrade) dpkg-divert --quiet                                               \
+                               --add                                                 \
+                               --package gsimplecal-modified-desktop-file              \
+                               --rename                                              \
+                               --divert /usr/share/applications/gsimplecal.desktop.dpkg-dist \
+                               /usr/share/applications/gsimplecal.desktop
+                   ;;
+
+                *) :
+                   ;;
+esac 
+
+#DEBHELPER#

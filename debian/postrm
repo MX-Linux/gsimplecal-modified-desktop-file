@@ -1,0 +1,22 @@
+#!/bin/bash
+
+#DEBHELPER#
+
+# postrm script for gsimplecal-modified-desktop-file
+
+#set -e
+
+case "$1" in
+  purge|remove) dpkg-divert --quiet                                               \
+                            --remove                                              \
+                            --package gsimplecal-modified-desktop-file               \
+                            --rename                                              \
+                            --divert /usr/share/applications/gsimplecal.desktop.dpkg-dist \
+                             /usr/share/applications/gsimplecal.desktop
+                ;;
+
+             *) :
+                ;;
+esac 
+
+exit 0
